@@ -22,6 +22,7 @@ import scholarshipExamRoutes from './routes/scholarshipExamRoutes.js'
 import olExamRoutes from './routes/olExamRoutes.js'
 import alExamRoutes from './routes/alExamRoutes.js'
 import promotionRoutes from './routes/promotionRoutes.js'
+import studentManagementV2Routes from './routes/studentManagementV2.js';
 
 
 if (process.env.NODE_ENV !== 'production') {
@@ -55,6 +56,7 @@ app.use('/api/scholarship-exams', scholarshipExamRoutes)
 app.use('/api/ol-results', olExamRoutes)
 app.use('/api/al-results', alExamRoutes)
 app.use('/api/promotion', promotionRoutes)
+app.use('/api/student-management-v2', studentManagementV2Routes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -265,7 +265,6 @@ function EmployeeDashboard({ user }) {
 
                                 </div>
                             </section>
-
                             {/* Class Teacher Student Management */}
                             {user.class_assignment && (
                                 <section className="teacher-profile-card student-management-card">
@@ -280,12 +279,14 @@ function EmployeeDashboard({ user }) {
                                             </p>
                                         </div>
 
-                                        <button
-                                            className="teacher-refresh-btn"
-                                            onClick={() => navigate('/employee/add-student')}
-                                        >
-                                            + Add Student
-                                        </button>
+                                        <div className="student-management-actions">
+                                            <button
+                                                className="teacher-refresh-btn"
+                                                onClick={() => navigate('/employee/students')}
+                                            >
+                                                Manage Students
+                                            </button>
+                                        </div>
                                     </div>
 
                                 </section>

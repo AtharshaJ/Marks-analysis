@@ -1,0 +1,118 @@
+/* ==============================
+   STUDENTS V2 PAGE
+============================== */
+
+.students-v2-page {
+    min-height: 100vh;
+}
+
+/* ==============================
+   STUDENT TABLE
+============================== */
+
+.students-v2-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.students-v2-table th:last-child,
+.students-v2-table td:last-child {
+    text-align: center;
+    width: 120px;
+}
+
+.students-v2-table tbody tr {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.students-v2-table tbody tr:hover {
+    background: #edf3fa;
+}
+
+/* ==============================
+   DELETE BUTTON
+============================== */
+
+.students-v2-delete-btn {
+    padding: 8px 16px;
+    border: 1px solid #dc3545;
+    border-radius: 6px;
+    background: #fff;
+    color: #dc3545;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.students-v2-delete-btn:hover:not(:disabled) {
+    background: #dc3545;
+    color: #fff;
+}
+
+.students-v2-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   ADD STUDENT BUTTON
+============================== */
+
+.students-v2-add-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.students-v2-add-btn {
+    min-width: 190px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 7px;
+    background: #173e70;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.students-v2-add-btn:hover {
+    background: #0A1D37;
+    transform: translateY(-2px);
+}
+
+.students-v2-add-btn:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+
+    .students-v2-table th,
+    .students-v2-table td {
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+
+    .students-v2-table th:last-child,
+    .students-v2-table td:last-child {
+        width: auto;
+    }
+
+    .students-v2-delete-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .students-v2-add-btn {
+        width: 100%;
+    }
+}

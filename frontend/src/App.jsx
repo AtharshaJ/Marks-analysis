@@ -17,6 +17,7 @@ const AddEmployee = lazy(() => import('./pages/AddEmployee'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 const EmployeeDashboard = lazy(() => import('./pages/EmployeeDashboard'))
 const AddStudent = lazy(() => import('./pages/AddStudent'))
+const StudentsV2 = lazy(() => import('./pages/StudentsV2'))
 const SubjectManagement = lazy(() => import('./pages/SubjectManagement'))
 const StudentList = lazy(() => import('./pages/StudentList'))
 const StudentMarks = lazy(() => import('./pages/StudentMarks'))
@@ -260,6 +261,48 @@ function App() {
                 {user => (
                   user.class_assignment
                     ? <AddStudent user={user} />
+                    : <Navigate to="/employee" replace />
+                )}
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Student Management V2 - Class Teacher only */}
+          <Route
+            path="/employee/students"
+            element={
+              <ProtectedRoute allowedRole="employee">
+                {user => (
+                  user.class_assignment
+                    ? <StudentsV2 user={user} />
+                    : <Navigate to="/employee" replace />
+                )}
+              </ProtectedRoute>
+            }
+          />
+
+          {/* V2 Add Student */}
+          <Route
+            path="/employee/students/add"
+            element={
+              <ProtectedRoute allowedRole="employee">
+                {user => (
+                  user.class_assignment
+                    ? <AddStudent user={user} v2Mode={true} />
+                    : <Navigate to="/employee" replace />
+                )}
+              </ProtectedRoute>
+            }
+          />
+
+          {/* V2 Edit Student */}
+          <Route
+            path="/employee/students/:studentId/edit"
+            element={
+              <ProtectedRoute allowedRole="employee">
+                {user => (
+                  user.class_assignment
+                    ? <AddStudent user={user} v2Mode={true} />
                     : <Navigate to="/employee" replace />
                 )}
               </ProtectedRoute>

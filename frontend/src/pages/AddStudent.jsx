@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import './AddStudent.css'
 import CustomDropdown from '../components/CustomDropdown'
 import API_URL from '../config';
@@ -103,8 +103,11 @@ function SearchableSubjectSelect({
     )
 }
 
-function AddStudent({ user }) {
+function AddStudent({ user, v2Mode = false }) {
     const navigate = useNavigate()
+    const { studentId } = useParams()
+
+    const isEditing = v2Mode && Boolean(studentId)
 
     const [indexNumber, setIndexNumber] = useState('')
     const [studentName, setStudentName] = useState('')
@@ -120,6 +123,7 @@ function AddStudent({ user }) {
     const [selectedALSubjects, setSelectedALSubjects] = useState(['', '', ''])
 
     const [loading, setLoading] = useState(true)
+    const [studentLoading, setStudentLoading] = useState(false)
     const [saving, setSaving] = useState(false)
 
     const [error, setError] = useState('')
@@ -130,14 +134,15 @@ function AddStudent({ user }) {
     const grade = Number(user.class_assignment.grade)
     const isAL = grade === 12 || grade === 13
 
-    // Fetch subject options for the assigned class
+    // Fetch subject options and existing student details when editing
     useEffect(() => {
-        const fetchSubjectOptions = async () => {
+        const fetchData = async () => {
             try {
                 setLoading(true)
                 setError('')
 
-                const response = await fetch(
+                // Fetch subject options
+                const optionsResponse = await fetch(
                     `${API_BASE_URL}/api/classes/student-subject-options`,
                     {
                         method: 'GET',
@@ -145,28 +150,95 @@ function AddStudent({ user }) {
                     }
                 )
 
-                const result = await response.json()
+                const optionsResult = await optionsResponse.json()
 
-                if (!response.ok) {
+                if (!optionsResponse.ok) {
                     throw new Error(
-                        result.message || 'Unable to load subject options.'
+                        optionsResult.message || 'Unable to load subject options.'
                     )
                 }
 
-                setBaskets(result.baskets || [])
-                setStreams(result.streams || [])
-                setAlSubjects(result.alSubjects || [])
+
+                console.log(
+                    'AVAILABLE BASKET SUBJECTS:',
+                    optionsResult.baskets.map(basket => ({
+                        basket: basket.basket_name,
+                        subjects: basket.subjects.map(subject => ({
+                            id: subject.id,
+                            name: subject.subject_name
+                        }))
+                    }))
+                )
+                setBaskets(optionsResult.baskets || [])
+                setStreams(optionsResult.streams || [])
+                setAlSubjects(optionsResult.alSubjects || [])
+
+                // Fetch existing student details only in V2 edit mode
+                if (isEditing) {
+                    setStudentLoading(true)
+
+                    const studentResponse = await fetch(
+                        `${API_BASE_URL}/api/student-management-v2/students/${studentId}`,
+                        {
+                            method: 'GET',
+                            credentials: 'include'
+                        }
+                    )
+
+                    const studentResult = await studentResponse.json()
+
+                    if (!studentResponse.ok) {
+                        throw new Error(
+                            studentResult.message || 'Unable to load student details.'
+                        )
+                    }
+
+                    const student = studentResult.student
+
+                    setIndexNumber(student.index_number || '')
+                    setStudentName(student.student_name || '')
+
+                    setSelectedSubjects(
+                        Object.fromEntries(
+                            Object.entries(student.selectedSubjects || {}).map(
+                                ([basketName, subjectId]) => [
+                                    basketName,
+                                    String(subjectId)
+                                ]
+                            )
+                        )
+                    )
+
+
+                    console.log(
+                        'SELECTED SUBJECTS:',
+                        studentResult.selectedSubjects
+                    )
+
+                    setSelectedStreamId(
+                        student.al_stream_id
+                            ? String(student.al_stream_id)
+                            : ''
+                    )
+
+                    setSelectedALSubjects(
+                        (student.selectedALSubjects || ['', '', '']).map(
+                            subjectNo => subjectNo ? String(subjectNo) : ''
+                        )
+                    )
+                }
 
             } catch (error) {
-                console.error('Subject options error:', error)
-                setError(error.message || 'Unable to load subject options.')
+                console.error('Student loading error:', error)
+                setError(error.message || 'Unable to load student information.')
             } finally {
                 setLoading(false)
+                setStudentLoading(false)
             }
         }
 
-        fetchSubjectOptions()
-    }, [])
+        fetchData()
+    }, [studentId])
 
     // Handle existing basket subject selection
     const handleSubjectChange = (basketName, subjectId) => {
@@ -218,9 +290,11 @@ function AddStudent({ user }) {
             }
 
             const response = await fetch(
-                `${API_BASE_URL}/api/classes/students`,
+                isEditing
+                    ? `${API_BASE_URL}/api/student-management-v2/students/${studentId}`
+                    : `${API_BASE_URL}/api/classes/students`,
                 {
-                    method: 'POST',
+                    method: isEditing ? 'PUT' : 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
@@ -228,7 +302,6 @@ function AddStudent({ user }) {
                     body: JSON.stringify(requestBody)
                 }
             )
-
             const result = await response.json()
 
             if (!response.ok) {
@@ -238,6 +311,11 @@ function AddStudent({ user }) {
             }
 
             setSuccess(result.message || 'Student registered successfully!')
+
+            if (v2Mode) {
+                navigate('/employee/students')
+                return
+            }
 
             setIndexNumber('')
             setStudentName('')
@@ -269,7 +347,7 @@ function AddStudent({ user }) {
 
                 <button
                     className="add-student-back-btn"
-                    onClick={() => navigate('/employee')}
+                    onClick={() => navigate(v2Mode ? '/employee/students' : '/employee')}
                 >
                     ← Back to Dashboard
                 </button>
@@ -279,7 +357,7 @@ function AddStudent({ user }) {
 
                 <section className="add-student-title">
                     <span>STUDENT MANAGEMENT</span>
-                    <h1>Add New Student</h1>
+                    <h1>{isEditing ? 'Edit Student' : 'Add New Student'}</h1>
                     <p>
                         Register a student in your assigned class and
                         provide the required subject selections.
@@ -467,7 +545,7 @@ function AddStudent({ user }) {
                         <button
                             type="button"
                             className="add-student-cancel-btn"
-                            onClick={() => navigate('/employee')}
+                            onClick={() => navigate(v2Mode ? '/employee/students' : '/employee')}
                         >
                             Cancel
                         </button>
@@ -478,10 +556,13 @@ function AddStudent({ user }) {
                             disabled={
                                 saving ||
                                 loading ||
+                                studentLoading ||
                                 (isAL && (streams.length === 0 || alSubjects.length < 3))
                             }
                         >
-                            {saving ? 'Saving...' : 'Save Student'}
+                            {saving
+                                ? (isEditing ? 'Saving Changes...' : 'Saving...')
+                                : (isEditing ? 'Save Changes' : 'Save Student')}
                         </button>
                     </div>
 

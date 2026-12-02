@@ -1,4 +1,6 @@
 
+
+
 import { createClient } from '@supabase/supabase-js';
 import dotenv from 'dotenv';
 
@@ -11,6 +13,15 @@ if (!supabaseUrl || !supabaseSecretKey) {
     throw new Error('Supabase credentials are missing from .env');
 }
 
+
+console.log(
+    'Supabase secret key loaded:',
+    supabaseSecretKey.startsWith('sb_secret_')
+        ? 'New secret key'
+        : supabaseSecretKey.startsWith('eyJ')
+            ? 'JWT-format key'
+            : 'Unknown key format'
+)
 const supabase = createClient(
     supabaseUrl,
     supabaseSecretKey
