@@ -1,166 +1,264 @@
-# School Marks Analysis System
+# 📊 School Marks Analysis System
 
-A web-based School Marks Analysis System designed to simplify examination marks management and provide meaningful insights into student academic performance.
+### A Full-Stack Academic Management & Examination Analysis Platform
 
-## 📌 Project Overview
+A web-based academic management system developed to simplify student administration, examination marks management, academic performance analysis, and automated report generation in Sri Lankan schools.
 
-The School Marks Analysis System aims to digitize the process of managing examination marks and analysing student performance within a school.
-
-The system provides a centralized platform where teachers can enter examination marks, analyse individual and overall academic performance, identify learning gaps, and generate reports.
-
-It is designed to support multiple examination types while providing a simplified and user-friendly workflow for teachers and school administrators.
-
-## 🎯 Objectives
-
-- Simplify examination marks entry and management.
-- Reduce manual calculations and paperwork.
-- Automate grade calculations and performance analysis.
-- Identify students who need additional academic support.
-- Provide insights into class-wise, subject-wise, and school-wide performance.
-- Maintain historical examination records for performance comparisons.
-- Generate professional reports for teachers and school management.
-
-## 📚 Examination Categories
-
-The system is intended to support:
-
-- Grade 5 Scholarship Examination
-- G.C.E. Ordinary Level (O/L)
-- G.C.E. Advanced Level (A/L)
-- General Information Technology (GIT) Examination
-- School Term Tests
-
-Each examination category will support configurable grading criteria and examination-specific analysis.
-
-## 👥 User Roles
-
-The planned system includes the following user roles:
-
-- **Principal:** Access school-wide academic performance and reports.
-- **Vice Principal:** Monitor examination results and academic progress.
-- **Examination Administrator:** Manage examination configurations and related records.
-- **Teachers:** Enter marks for their assigned classes and subjects.
-- **Class Teachers:** Access and monitor the academic performance of their respective classes.
-
-Teachers may be assigned to multiple classes and subjects.
-
-## ✨ Key Features
-
-### 1. Examination Management
-- Create and manage examinations.
-- Support different examination categories.
-- Configure examination-specific grading criteria.
-- Maintain historical examination records.
-
-### 2. Student and Academic Management
-- Manage student records.
-- Organize students by grade and class.
-- Manage subject information.
-- Associate teachers with multiple classes and subjects.
-
-### 3. Marks Management
-- Online marks entry.
-- Validate marks before submission.
-- Automatically calculate totals, averages, and grades.
-- Maintain examination marks records.
-
-### 4. Academic Performance Analysis
-
-**Individual Student Analysis**
-- Subject-wise performance.
-- Overall academic performance.
-- Grade distribution.
-- Performance comparisons across examinations.
-
-**Class-wise Analysis**
-- Class averages.
-- Subject-wise class performance.
-- Grade distributions.
-- Pass rates.
-- Student rankings.
-
-**Subject-wise Analysis**
-- Subject averages.
-- Grade distributions.
-- Pass and failure rates.
-- Identification of challenging subjects.
-
-**School-wide Analysis**
-- Overall examination performance.
-- Comparison between classes and grades.
-- Identification of academic improvement areas.
-- Historical performance trends.
-
-### 5. Reports and Visualizations
-- Interactive performance dashboards.
-- Graphical representations of examination results.
-- Individual student reports.
-- Class performance reports.
-- Subject-wise reports.
-- PDF report generation.
-- Printable reports.
-
-## 🔄 General Workflow
-
-1. An examination administrator creates an examination.
-2. Student, class, and subject information is managed.
-3. Teachers select their assigned classes and subjects.
-4. Teachers enter examination marks online.
-5. The system validates marks and calculates grades and statistics.
-6. Performance dashboards and analytical reports are generated.
-7. Authorized users access, download, or print reports.
-
-## 🛠️ Technology Stack
-
-The planned technology stack includes:
-
-| Component | Technology |
-|---|---|
-| Frontend | React.js |
-| Styling | CSS / Bootstrap |
-| Backend | Node.js |
-| Backend Framework | Express.js |
-| Database | PostgreSQL (Supabase) |
-| Authentication | Supabase Auth |
-| Data Visualization | Chart.js |
-| Excel Processing | ExcelJS |
-| PDF Generation | PDF generation library |
-| Version Control | Git & GitHub |
-| Deployment | Vercel / Supabase |
-
-## 🔐 Security and Data Management
-
-- Role-based access control.
-- Secure user authentication.
-- Appropriate access restrictions for student records.
-- Validation of examination marks.
-- Historical examination data management.
-- Audit logging for important data changes.
-
-## 📱 User Experience
-
-The system aims to provide:
-
-- A simple and intuitive interface.
-- Responsive layouts for different screen sizes.
-- Easy navigation between examinations, classes, and subjects.
-- A simplified workflow suitable for teachers with different levels of technical experience.
-- Centralized access to examination results and reports.
-
-## 🚀 Project Status
-
-**Status:** In Development
-
-The system is currently in the planning and development stage. Features and implementation details may evolve throughout development.
-
-## 🎯 Future Enhancements
-
-- Advanced academic performance prediction.
-- More detailed historical performance comparisons.
-- Identification of students requiring targeted academic support.
-- Additional analytical visualizations.
-- Enhanced reporting capabilities.
+The system is designed around the academic procedures of a typical Sri Lankan school, helping teachers and administrators manage examination-related activities while reducing repetitive manual work.
 
 ---
 
-**Project Goal:** To transform traditional school examination marks management into a more efficient, accessible, and data-driven process that supports better academic decision-making.
+## 🌟 Project Background
+
+This project originated during my volunteering period at **TRCSL**, where I had the opportunity to develop a Marks Analysis System by understanding the actual requirements and challenges faced by teachers.
+
+The system was initially introduced through a **parallel deployment**, operating alongside the existing school workflow.
+
+Following real-world usage, additional requirements were identified through teachers' experiences and feedback. Functionalities such as editing existing records and other workflow improvements were subsequently implemented.
+
+This allowed the system to evolve from its initial demonstration version into a more practical solution based on actual user requirements.
+
+---
+
+## ✨ Key Features
+
+### 👨‍🎓 1. Student Management
+- Student registration and profile management.
+- Student information management using names and index numbers.
+- Class and division allocation.
+- Editing and updating student records.
+- Management of students' academic information.
+
+### 🏫 2. Academic & Subject Management
+- Class and division management.
+- Subject management and allocation.
+- Advanced Level subject selection.
+- Basket-based subject selection for A/L streams.
+- Maintenance of selected subjects when editing student records.
+- Student promotion and academic progression management.
+
+### 📝 3. Examination Management
+
+The system supports two major examination workflows:
+
+**School Term Tests**
+- Examination management and marks entry.
+- Marks editing and updating.
+- Student performance analysis.
+- Individual student report generation.
+
+**Public Examinations**
+- Public examination marks and results management.
+- Examination-specific result processing.
+- Academic performance analysis.
+- Consolidated examination report generation.
+
+### ✍️ 4. Marks Entry & Management
+- Two different marks-entry views to simplify marks addition.
+- Convenient marks entry for teachers.
+- Marks editing and updating facilities.
+- Examination-specific marks processing.
+- Validation and handling of academic results.
+
+### 📊 5. Academic Performance Analysis
+- Individual student performance analysis.
+- Subject-wise performance evaluation.
+- Class-level performance analysis.
+- Examination result summaries.
+- Academic performance monitoring.
+
+### 📑 6. Automated Report Generation
+
+A major objective of the system is to reduce the manual work involved in preparing examination reports.
+
+**Term-Test Reports**
+- Individual student performance reports.
+- Structured presentation of subject-wise results.
+- Reports suitable for reviewing individual academic progress.
+
+**Public Examination Reports**
+- Consolidated examination reports.
+- Report formatting compatible with the Zonal Education Office submission requirements.
+- Automated preparation of the required reporting layout.
+- Reduced manual calculations, formatting, and data rearrangement before final submission.
+
+### 🔐 7. Authentication & Access Management
+- Secure login and session management.
+- Administrator and teacher access.
+- Role-based authorization.
+- Protected application routes.
+- Controlled access to administrative operations.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js |
+| Programming Language | JavaScript |
+| Frontend Tooling | Vite |
+| Backend | Node.js |
+| Backend Framework | Express.js |
+| Database | Supabase |
+| Database Engine | PostgreSQL |
+| Authentication | Session-based authentication |
+| Version Control | Git & GitHub |
+| Deployment | Vercel |
+
+---
+
+## 🏗️ System Architecture
+
+The application follows a client-server architecture.
+
+```text
+             USER
+               |
+               v
+        React Frontend
+               |
+               v
+        Express Backend
+               |
+               v
+      Authentication & Session
+          Management
+               |
+               v
+       Supabase PostgreSQL
+               |
+               v
+       Academic Data Storage
+```
+
+The frontend communicates with the backend through APIs. The backend handles application logic, authentication, authorization, and database operations.
+
+---
+
+## 🔄 General Academic Workflow
+
+1. Register and manage students.
+2. Organize classes and divisions.
+3. Allocate subjects according to academic requirements.
+4. Manage school term tests and public examinations.
+5. Enter examination marks using the available marks-entry views.
+6. Process and analyze examination results.
+7. Generate individual term-test reports.
+8. Generate public examination reports in the required submission format.
+9. Manage student promotion and academic progression.
+
+---
+
+## 💻 Getting Started
+
+Follow these steps to set up the project locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- Git
+- A Supabase project with PostgreSQL configured
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/AtharshaJ/Marks-analysis.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd Marks-analysis
+```
+
+### 3. Set Up the Backend
+
+```bash
+cd backend
+npm install
+```
+
+Configure the required environment variables according to the backend configuration.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+### 4. Set Up the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+### 5. Database Configuration
+
+- Create and configure a Supabase project.
+- Set up the required database configuration.
+- Use the provided `database.sql` file to initialize the database structure where applicable.
+- Configure the backend environment variables for database connectivity.
+
+**Note:** Keep database credentials, session secrets, and other sensitive configuration values in environment variables. Never commit actual secrets to GitHub.
+
+---
+
+## 🎯 Project Objectives
+
+- Simplify school examination management.
+- Reduce teachers' workload during marks entry.
+- Minimize manual calculations and report preparation.
+- Improve the organization of student academic records.
+- Provide individual and consolidated examination reports.
+- Align digital workflows with existing Sri Lankan school procedures.
+- Improve the efficiency of academic administration.
+
+---
+
+## 🌱 Learning Outcomes
+
+Developing this project provided valuable practical experience in:
+
+- Full-stack web application development.
+- Database design and PostgreSQL.
+- REST API development.
+- Authentication and session management.
+- Role-based access control.
+- Frontend and backend integration.
+- Understanding real-world user requirements.
+- Parallel deployment and continuous improvement.
+- Developing solutions based on practical user feedback.
+
+---
+
+## 🔗 Project Links
+
+**Live Application:**  
+https://marks-analysis-vmv.vercel.app/
+
+---
+
+## 👨‍💻 Developer
+
+**Atharsha Jeyakanthan**
+
+Engineering Undergraduate | Computer Science & Engineering
+
+
+---
+
+*Built around real needs. Improved through real usage. Developed with purpose.* 💻
+
